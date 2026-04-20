@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marcelo Meira do TotalPass — Garanta sua vaga</title>
+<meta name="description" content="Garanta sua vaga no TotalPass e treine em mais de 27.000 academias por todo o Brasil. Sem fidelidade, ativação em até 30 minutos.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   RESET & TOKENS
+═══════════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --g:#00C97A;--g2:#00a862;--g3:rgba(0,201,122,.12);--g4:rgba(0,201,122,.06);
+  --g5:rgba(0,201,122,.25);--g6:rgba(0,201,122,.04);
+  --d:#080808;--d2:#111;--d3:#181818;--d4:#202020;--d5:#2a2a2a;
+  --w:#fff;--t:#f2f2f2;--m:#999;--m2:#666;
+  --bd:rgba(255,255,255,.07);--bd2:rgba(255,255,255,.13);
+  --r:14px;--r2:20px;--r3:28px;
+  --sh:0 4px 32px rgba(0,0,0,.5);
+  --sh-g:0 4px 32px rgba(0,201,122,.25);
+}
+body{background:var(--d);color:var(--t);font-family:'DM Sans',sans-serif;overflow-x:hidden;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{cursor:pointer;font-family:inherit;border:none;background:none}
+
+/* ═══════════════════════════════════════════
+   TYPOGRAPHY
+═══════════════════════════════════════════ */
+.syne{font-family:'Syne',sans-serif}
+h1,h2,h3,.h1,.h2,.h3{font-family:'Syne',sans-serif;line-height:1.1;letter-spacing:-0.03em}
+.display{font-size:clamp(40px,6vw,76px);font-weight:800}
+.title{font-size:clamp(28px,4vw,52px);font-weight:800}
+.subtitle{font-size:clamp(22px,3vw,36px);font-weight:700}
+.label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:var(--g)}
+.body-lg{font-size:17px;line-height:1.7}
+.body-md{font-size:15px;line-height:1.65}
+.body-sm{font-size:13px;line-height:1.6;color:var(--m)}
+.muted{color:var(--m)}
+
+/* ═══════════════════════════════════════════
+   LAYOUT
+═══════════════════════════════════════════ */
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.section{padding:96px 0}
+.section-sm{padding:64px 0}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+
+/* ═══════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════ */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:10px;font-size:15px;font-weight:600;transition:all .22s;white-space:nowrap;cursor:pointer;border:none;font-family:inherit}
+.btn-green{background:var(--g);color:#000}
+.btn-green:hover{background:var(--g2);transform:translateY(-2px);box-shadow:var(--sh-g)}
+.btn-outline{background:transparent;color:var(--w);border:1.5px solid var(--bd2)}
+.btn-outline:hover{border-color:var(--g);color:var(--g);transform:translateY(-2px)}
+.btn-dark{background:#000;color:var(--w)}
+.btn-dark:hover{opacity:.85;transform:translateY(-2px)}
+.btn-sm{padding:10px 20px;font-size:14px}
+.btn-lg{padding:17px 36px;font-size:16px}
+.btn-full{width:100%;justify-content:center}
+
+/* ═══════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.5}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(0,201,122,.2)}50%{box-shadow:0 0 40px rgba(0,201,122,.5)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes scanline{0%{top:-40px}100%{top:110%}}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes counterUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes borderGlow{0%,100%{border-color:rgba(0,201,122,.3)}50%{border-color:rgba(0,201,122,.9)}}
+
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-36px);transition:opacity .7s ease,transform .7s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(36px);transition:opacity .7s ease,transform .7s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+/* stagger children */
+.stagger>*{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.stagger.visible>*:nth-child(1){opacity:1;transform:none;transition-delay:.05s}
+.stagger.visible>*:nth-child(2){opacity:1;transform:none;transition-delay:.15s}
+.stagger.visible>*:nth-child(3){opacity:1;transform:none;transition-delay:.25s}
+.stagger.visible>*:nth-child(4){opacity:1;transform:none;transition-delay:.35s}
+
+/* ═══════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════ */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+#navbar.scrolled{background:rgba(8,8,8,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-color:var(--bd)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.nav-logo{display:flex;flex-direction:column;line-height:1.1}
+.nav-logo-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;letter-spacing:-.02em}
+.nav-logo-sub{font-size:10px;color:var(--g);font-weight:600;text-transform:uppercase;letter-spacing:.12em}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{padding:8px 14px;border-radius:8px;font-size:14px;color:var(--m);font-weight:500;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--w);background:rgba(255,255,255,.05)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-ig{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid var(--bd);font-size:13px;color:var(--m);font-weight:500;transition:all .2s}
+.nav-ig:hover{background:rgba(255,255,255,.1);color:var(--w)}
+.nav-ig svg{width:15px;height:15px;fill:currentColor;flex-shrink:0}
+.nav-wa{background:var(--g);color:#000;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;transition:all .2s}
+.nav-wa:hover{opacity:.85;transform:translateY(-1px)}
+.nav-wa svg{width:15px;height:15px;fill:#000}
+
+/* Hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;padding:8px;cursor:pointer}
+.hamburger span{display:block;width:22px;height:2px;background:var(--w);transition:all .3s;border-radius:2px}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* Mobile menu */
+#mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;bottom:0;background:rgba(8,8,8,.97);backdrop-filter:blur(20px);z-index:999;flex-direction:column;padding:24px;gap:8px;overflow-y:auto}
+#mobile-menu.open{display:flex}
+.mobile-link{padding:16px 20px;border-radius:12px;font-size:16px;font-weight:500;color:var(--m);transition:all .2s;border:1px solid transparent}
+.mobile-link:hover{color:var(--w);background:var(--d3);border-color:var(--bd)}
+.mobile-divider{height:1px;background:var(--bd);margin:8px 0}
+.mobile-ctas{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+
+/* ═══════════════════════════════════════════
+   TICKER
+═══════════════════════════════════════════ */
+.ticker{background:var(--g);padding:10px 0;overflow:hidden}
+.ticker-track{display:flex;animation:ticker 28s linear infinite;white-space:nowrap}
+.ticker-item{display:inline-flex;align-items:center;gap:20px;padding:0 40px;font-size:13px;font-weight:700;color:#000}
+.ticker-dot{width:5px;height:5px;background:#000;border-radius:50%;opacity:.4;flex-shrink:0}
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+.hero{min-height:100vh;display:flex;align-items:center;padding:100px 0 80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-glow-1{position:absolute;top:-20%;right:-10%;width:700px;height:700px;background:radial-gradient(circle,rgba(0,201,122,.12) 0%,transparent 65%);animation:float 8s ease-in-out infinite}
+.hero-glow-2{position:absolute;bottom:-20%;left:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(0,201,122,.06) 0%,transparent 65%);animation:float 10s ease-in-out infinite 2s}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,201,122,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,201,122,.04) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at center,black 30%,transparent 80%)}
+.hero-scan{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero-scan::after{content:'';position:absolute;left:0;right:0;height:40px;background:linear-gradient(transparent,rgba(0,201,122,.04),transparent);animation:scanline 6s linear infinite}
+
+.hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;background:var(--g3);border:1px solid var(--g5);padding:8px 18px;border-radius:100px;font-size:13px;font-weight:600;color:var(--g);margin-bottom:28px;animation:fadeUp .6s ease both}
+.hero-badge-dot{width:7px;height:7px;background:var(--g);border-radius:50%;animation:pulse 2s ease infinite}
+.hero-headline{margin-bottom:24px;animation:fadeUp .6s ease .1s both}
+.hero-headline strong{color:var(--g)}
+.hero-desc{font-size:17px;color:var(--m);line-height:1.7;margin-bottom:36px;max-width:500px;animation:fadeUp .6s ease .2s both}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .6s ease .3s both}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;padding-top:40px;border-top:1px solid var(--bd);animation:fadeUp .6s ease .4s both}
+.hero-stat{text-align:center;padding:0 16px;position:relative}
+.hero-stat+.hero-stat::before{content:'';position:absolute;left:0;top:10%;bottom:10%;width:1px;background:var(--bd)}
+.hero-stat-num{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;color:var(--w);line-height:1}
+.hero-stat-num em{color:var(--g);font-style:normal}
+.hero-stat-label{font-size:12px;color:var(--m);margin-top:4px}
+
+/* Hero card */
+.hero-visual{animation:fadeUp .7s ease .2s both;position:relative}
+.hero-card{background:var(--d3);border:1px solid var(--bd);border-radius:var(--r2);padding:32px;position:relative;overflow:hidden;animation:borderGlow 3s ease infinite}
+.hero-card-shine{position:absolute;top:0;left:-100%;width:200%;height:100%;background:linear-gradient(105deg,transparent 40%,rgba(0,201,122,.05) 50%,transparent 60%);transition:left .6s ease}
+.hero-card:hover .hero-card-shine{left:0}
+.hero-card-accent{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--g),transparent)}
+.hc-tag{display:inline-block;background:var(--g3);border:1px solid var(--g5);color:var(--g);padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px}
+.hc-price-line{display:flex;align-items:flex-start;gap:8px;margin-bottom:4px}
+.hc-price-old{font-size:14px;color:var(--m2);text-decoration:line-through;padding-top:6px}
+.hc-price{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;color:var(--w);line-height:1}
+.hc-price-detail{font-size:13px;color:var(--m);margin-top:4px}
+.hc-maintenance{display:flex;align-items:center;gap:6px;background:var(--g4);border:1px solid var(--g5);border-radius:8px;padding:10px 14px;margin:16px 0;font-size:13px;color:var(--t)}
+.hc-maintenance strong{color:var(--g)}
+.hc-div{height:1px;background:var(--bd);margin:20px 0}
+.hc-items{display:flex;flex-direction:column;gap:10px}
+.hc-item{display:flex;align-items:center;gap:10px;font-size:14px}
+.hc-check{width:18px;height:18px;background:var(--g3);border:1px solid var(--g5);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--g);font-size:10px;font-weight:700}
+.hc-cta{display:block;width:100%;background:var(--g);color:#000;padding:15px;border-radius:10px;font-weight:700;font-size:15px;text-align:center;margin-top:20px;transition:all .22s}
+.hc-cta:hover{background:var(--g2);transform:translateY(-2px);box-shadow:var(--sh-g)}
+.hero-float-badge{position:absolute;top:-14px;right:20px;background:var(--w);color:#000;padding:6px 16px;border-radius:100px;font-size:12px;font-weight:800;box-shadow:var(--sh)}
+.hero-float-badge em{color:var(--g);font-style:normal}
+
+/* ═══════════════════════════════════════════
+   COMO FUNCIONA
+═══════════════════════════════════════════ */
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:60px;background:var(--bd);border-radius:var(--r2);overflow:hidden}
+.how-step{background:var(--d2);padding:40px 32px;position:relative;transition:background .25s}
+.how-step:hover{background:var(--d3)}
+.how-num{font-family:'Syne',sans-serif;font-size:64px;font-weight:800;color:var(--g);opacity:.1;line-height:1;margin-bottom:16px;transition:opacity .25s}
+.how-step:hover .how-num{opacity:.2}
+.how-icon{font-size:32px;margin-bottom:14px}
+.how-title{font-family:'Syne',sans-serif;font-size:19px;font-weight:700;margin-bottom:10px}
+.how-desc{font-size:14px;color:var(--m);line-height:1.7}
+.how-tag{display:inline-block;background:var(--g3);border:1px solid var(--g5);color:var(--g);padding:4px 10px;border-radius:100px;font-size:11px;font-weight:600;margin-top:14px}
+
+/* ═══════════════════════════════════════════
+   NOTICE CARD
+═══════════════════════════════════════════ */
+.notice{background:var(--d3);border:1px solid var(--g5);border-radius:var(--r2);padding:32px 40px;display:flex;align-items:flex-start;gap:20px;margin-top:40px}
+.notice-icon{font-size:28px;flex-shrink:0;margin-top:2px}
+.notice-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:8px;color:var(--g)}
+.notice-text{font-size:15px;color:var(--m);line-height:1.7}
+
+/* ═══════════════════════════════════════════
+   PLANS
+═══════════════════════════════════════════ */
+.plans-wrap{background:var(--d2)}
+.plans-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:60px}
+.plan{background:var(--d3);border:1px solid var(--bd);border-radius:var(--r2);padding:28px;display:flex;flex-direction:column;position:relative;transition:all .25s;overflow:hidden}
+.plan::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--bd);transition:background .25s}
+.plan:hover{border-color:var(--g5);transform:translateY(-4px)}
+.plan:hover::before{background:var(--g)}
+.plan.popular{border:2px solid var(--g);box-shadow:0 0 40px rgba(0,201,122,.1)}
+.plan.popular::before{background:var(--g)}
+.plan-badge{position:absolute;top:-1px;right:24px;background:var(--g);color:#000;font-size:10px;font-weight:800;padding:5px 14px;border-radius:0 0 10px 10px;text-transform:uppercase;letter-spacing:.06em}
+.plan-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:2px}
+.plan-people{font-size:12px;color:var(--m);margin-bottom:20px}
+.plan-from{font-size:12px;color:var(--m2);text-decoration:line-through}
+.plan-price{font-family:'Syne',sans-serif;font-size:38px;font-weight:800;line-height:1.1;margin:4px 0}
+.plan-price span{font-size:14px;font-weight:400;color:var(--m)}
+.plan-maint{font-size:13px;color:var(--m);margin-top:4px}
+.plan-maint strong{color:var(--g)}
+.plan-economy{display:inline-block;background:var(--g3);border:1px solid var(--g5);color:var(--g);font-size:11px;font-weight:700;padding:4px 10px;border-radius:100px;margin-top:10px}
+.plan-div{height:1px;background:var(--bd);margin:20px 0}
+.plan-feats{display:flex;flex-direction:column;gap:10px;flex:1}
+.plan-feat{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--m)}
+.plan-feat::before{content:'✓';color:var(--g);font-weight:800;font-size:12px;flex-shrink:0;margin-top:1px}
+.plan-btn{display:block;padding:13px;border-radius:10px;font-weight:700;font-size:14px;text-align:center;margin-top:22px;transition:all .22s;border:none;cursor:pointer;font-family:inherit}
+.plan-btn-outline{background:transparent;color:var(--g);border:1.5px solid rgba(0,201,122,.35)}
+.plan-btn-outline:hover{background:var(--g3)}
+.plan-btn-solid{background:var(--g);color:#000}
+.plan-btn-solid:hover{background:var(--g2);box-shadow:var(--sh-g)}
+
+/* Plans disclaimer */
+.plans-note{background:var(--d3);border:1px solid var(--bd);border-radius:var(--r);padding:20px 24px;display:flex;align-items:flex-start;gap:12px;margin-top:32px;font-size:13px;color:var(--m);line-height:1.65}
+.plans-note-icon{font-size:18px;flex-shrink:0}
+
+/* ═══════════════════════════════════════════
+   TP PLANS (inside app)
+═══════════════════════════════════════════ */
+.tp-plans-section{background:var(--d)}
+.tp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.tp-card{background:var(--d3);border:1px solid var(--bd);border-radius:var(--r2);padding:28px;transition:all .25s}
+.tp-card:hover{border-color:var(--g5);transform:translateY(-3px)}
+.tp-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.tp-plan-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:800}
+.tp-plan-tag{background:var(--g3);border:1px solid var(--g5);color:var(--g);padding:4px 10px;border-radius:100px;font-size:11px;font-weight:700}
+.tp-academies{font-size:28px;font-weight:700;color:var(--g);font-family:'Syne',sans-serif;margin-bottom:4px}
+.tp-academies-label{font-size:12px;color:var(--m);margin-bottom:16px}
+.tp-div{height:1px;background:var(--bd);margin:16px 0}
+.tp-feats{display:flex;flex-direction:column;gap:8px}
+.tp-feat{font-size:13px;color:var(--m);display:flex;align-items:center;gap:8px}
+.tp-feat::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--g);flex-shrink:0}
+.tp-note{text-align:center;font-size:13px;color:var(--m);margin-top:28px;padding:16px;background:var(--d3);border-radius:var(--r);border:1px solid var(--bd)}
+.tp-note a{color:var(--g);font-weight:600}
+
+/* ═══════════════════════════════════════════
+   SIMULATOR
+═══════════════════════════════════════════ */
+.sim-section{background:var(--d2)}
+.sim-card{background:var(--d3);border:1px solid var(--bd);border-radius:var(--r3);padding:56px 48px;margin-top:60px;text-align:center;position:relative;overflow:hidden}
+.sim-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(0,201,122,.06) 0%,transparent 60%);pointer-events:none}
+.sim-label{font-size:15px;color:var(--m);margin-bottom:20px}
+.sim-input-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:40px;flex-wrap:wrap}
+.sim-prefix{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--m)}
+.sim-input{background:var(--d4);border:1.5px solid var(--bd2);border-radius:12px;padding:14px 20px;font-size:24px;font-weight:700;color:var(--w);font-family:'Syne',sans-serif;width:180px;text-align:center;outline:none;transition:border-color .2s;-webkit-appearance:none;-moz-appearance:textfield}
+.sim-input:focus{border-color:var(--g)}
+.sim-input::-webkit-outer-spin-button,.sim-input::-webkit-inner-spin-button{-webkit-appearance:none}
+.sim-unit{font-size:15px;color:var(--m)}
+.sim-result-label{font-size:14px;color:var(--m);margin-bottom:8px}
+.sim-result-num{font-family:'Syne',sans-serif;font-size:clamp(56px,8vw,96px);font-weight:800;color:var(--g);line-height:1;transition:all .3s}
+.sim-result-num.highlight{animation:counterUp .4s ease}
+.sim-breakdown{font-size:13px;color:var(--m2);margin-top:12px;line-height:1.7}
+.sim-cta-row{margin-top:36px}
+
+/* ═══════════════════════════════════════════
+   ACADEMIAS / ACTIVITIES CAROUSEL
+═══════════════════════════════════════════ */
+.act-section{background:var(--d)}
+.act-carousel-wrap{overflow:hidden;margin-top:56px;position:relative}
+.act-carousel-wrap::before,.act-carousel-wrap::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+.act-carousel-wrap::before{left:0;background:linear-gradient(90deg,var(--d),transparent)}
+.act-carousel-wrap::after{right:0;background:linear-gradient(-90deg,var(--d),transparent)}
+.act-track{display:flex;gap:16px;animation:ticker 30s linear infinite}
+.act-track:hover{animation-play-state:paused}
+.act-card{background:var(--d3);border:1px solid var(--bd);border-radius:var(--r);padding:24px 20px;text-align:center;flex-shrink:0;width:150px;transition:all .25s}
+.act-card:hover{border-color:var(--g5);transform:translateY(-3px)}
+.act-icon{font-size:32px;margin-bottom:10px}
+.act-name{font-size:13px;font-weight:600;color:var(--t)}
+.act-search-box{background:var(--d3);border:1px solid var(--bd);border-radius:var(--r2);padding:36px;text-align:center;margin-top:40px}
+.act-search-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:8px}
+.act-search-desc{font-size:14px;color:var(--m);margin-bottom:24px}
+
+/* ═══════════════════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════════════════ */
+.test-section{background:var(--d2)}
+.test-carousel{position:relative;margin-top:60px;overflow:hidden}
+.test-track{display:flex;gap:20px;transition:transform .5s ease}
+.test-card{background:var(--d3);border:1px solid var(--bd);border-radius:var(--r2);padding:28px;flex-shrink:0;width:calc(33.333% - 14px);transition:border-color .25s}
+.test-card:hover{border-color:var(--g5)}
+.test-stars{color:var(--g);font-size:13px;letter-spacing:3px;margin-bottom:14px}
+.test-text{font-size:15px;line-height:1.75;color:var(--t);margin-bottom:22px;font-style:italic}
+.test-author{display:flex;align-items:center;gap:12px}
+.test-av{width:42px;height:42px;border-radius:50%;background:var(--g3);border:1px solid var(--g5);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--g);flex-shrink:0}
+.test-name{font-weight:600;font-size:14px}
+.test-city{font-size:12px;color:var(--m);margin-top:1px}
+.test-nav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:32px}
+.test-dot{width:8px;height:8px;border-radius:50%;background:var(--bd2);cursor:pointer;transition:all .25s;border:none}
+.test-dot.active{background:var(--g);width:24px;border-radius:100px}
+.test-btn{width:40px;height:40px;border-radius:50%;background:var(--d3);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .22s;color:var(--m);font-size:18px}
+.test-btn:hover{border-color:var(--g);color:var(--g)}
+
+/* ═══════════════════════════════════════════
+   BRANDS STRIP
+═══════════════════════════════════════════ */
+.brands{background:var(--d3);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:24px 0}
+.brands-track{display:flex;align-items:center;gap:48px;animation:ticker 20s linear infinite;white-space:nowrap}
+.brand-item{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--m);opacity:.5;flex-shrink:0;transition:opacity .2s}
+.brand-sep{width:4px;height:4px;border-radius:50%;background:var(--g);opacity:.4;flex-shrink:0}
+
+/* ═══════════════════════════════════════════
+   FAQ
+═══════════════════════════════════════════ */
+.faq-section{background:var(--d)}
+.faq-wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:64px;align-items:start;margin-top:60px}
+.faq-left{position:sticky;top:100px}
+.faq-left-title{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;line-height:1.2;margin-bottom:16px}
+.faq-left-desc{font-size:15px;color:var(--m);line-height:1.7;margin-bottom:28px}
+.faq-list{display:flex;flex-direction:column;gap:10px}
+.faq-item{background:var(--d3);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;transition:border-color .25s}
+.faq-item.open{border-color:var(--g5)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;cursor:pointer;font-size:15px;font-weight:600;gap:16px;transition:color .2s}
+.faq-q:hover{color:var(--g)}
+.faq-item.open .faq-q{color:var(--g)}
+.faq-icon{width:24px;height:24px;border-radius:50%;background:var(--d4);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;color:var(--m);transition:all .3s}
+.faq-item.open .faq-icon{background:var(--g3);border-color:var(--g5);color:var(--g);transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s}
+.faq-a-inner{padding:0 24px 20px;font-size:14px;color:var(--m);line-height:1.75}
+.faq-item.open .faq-a{max-height:400px}
+
+/* ═══════════════════════════════════════════
+   CTA FINAL
+═══════════════════════════════════════════ */
+.cta-final{background:var(--g);padding:100px 0;position:relative;overflow:hidden}
+.cta-final::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(0,0,0,.2) 0%,transparent 60%)}
+.cta-final-inner{text-align:center;position:relative}
+.cta-final h2{font-family:'Syne',sans-serif;font-size:clamp(32px,5vw,60px);font-weight:800;color:#000;letter-spacing:-.03em;line-height:1.1;margin-bottom:16px}
+.cta-final p{font-size:17px;color:rgba(0,0,0,.6);margin-bottom:40px;max-width:520px;margin-left:auto;margin-right:auto}
+.cta-final-btns{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.cta-stats{display:flex;align-items:center;justify-content:center;gap:40px;margin-top:48px;padding-top:40px;border-top:1px solid rgba(0,0,0,.15);flex-wrap:wrap}
+.cta-stat-num{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:#000}
+.cta-stat-label{font-size:12px;color:rgba(0,0,0,.55);margin-top:2px}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer{background:var(--d2);border-top:1px solid var(--bd);padding:48px 0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.footer-brand-name{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;margin-bottom:8px}
+.footer-brand-name span{color:var(--g)}
+.footer-brand-desc{font-size:13px;color:var(--m);line-height:1.7;margin-bottom:16px}
+.footer-social{display:flex;gap:10px}
+.footer-soc-btn{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;background:var(--d3);border:1px solid var(--bd);font-size:13px;color:var(--m);transition:all .2s}
+.footer-soc-btn:hover{border-color:var(--g);color:var(--g)}
+.footer-soc-btn svg{width:14px;height:14px;fill:currentColor}
+.footer-col-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--m2);margin-bottom:16px}
+.footer-links-list{display:flex;flex-direction:column;gap:10px}
+.footer-links-list a{font-size:14px;color:var(--m);transition:color .2s}
+.footer-links-list a:hover{color:var(--w)}
+.footer-bottom{border-top:1px solid var(--bd);padding-top:28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:12px;color:var(--m2)}
+.footer-disclaimer{font-size:11px;color:var(--m2);max-width:400px;text-align:right;line-height:1.6}
+
+/* ═══════════════════════════════════════════
+   FLOATING BUTTONS
+═══════════════════════════════════════════ */
+.floats{position:fixed;bottom:24px;right:24px;z-index:990;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.float-wa{width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(37,211,102,.4);transition:transform .22s;animation:glow 3s ease infinite}
+.float-wa:hover{transform:scale(1.1)}
+.float-wa svg{width:28px;height:28px;fill:#fff}
+.float-ig{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);display:flex;align-items:center;justify-content:center;transition:transform .22s;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.float-ig:hover{transform:scale(1.1)}
+.float-ig svg{width:22px;height:22px;fill:#fff}
+
+/* ═══════════════════════════════════════════
+   BACK TO TOP
+═══════════════════════════════════════════ */
+#back-top{position:fixed;bottom:24px;left:24px;width:40px;height:40px;border-radius:50%;background:var(--d4);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transform:translateY(10px);transition:all .3s;z-index:990;color:var(--m);font-size:18px}
+#back-top.show{opacity:1;transform:translateY(0)}
+#back-top:hover{border-color:var(--g);color:var(--g)}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:48px}
+  .hero-visual{order:-1}
+  .plans-grid{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:1fr 1fr}
+  .tp-grid{grid-template-columns:1fr 1fr}
+  .faq-wrap{grid-template-columns:1fr}
+  .faq-left{position:static}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .how-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-ig{display:none}
+  .hamburger{display:flex}
+  .section{padding:64px 0}
+  .hero{padding:80px 0 60px}
+  .hero-stats{grid-template-columns:1fr 1fr;gap:16px}
+  .hero-stat:nth-child(3)::before{display:none}
+  .how-grid{grid-template-columns:1fr}
+  .test-card{width:calc(100% - 0px)}
+  .sim-card{padding:36px 24px}
+  .cta-stats{gap:24px}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-disclaimer{text-align:left}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:480px){
+  .plans-grid{grid-template-columns:1fr}
+  .tp-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr}
+  .hero-stat::before{display:none}
+  .hero-ctas{flex-direction:column}
+  .hero-ctas .btn{width:100%;justify-content:center}
+  .grid-3{grid-template-columns:1fr}
+  .cta-final-btns .btn{width:100%;justify-content:center}
+  .footer-social{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="navbar">
+  <div class="wrap nav-inner">
+    <a href="#" class="nav-logo">
+      <span class="nav-logo-name">Marcelo Meira</span>
+      <span class="nav-logo-sub">TotalPass Oficial</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#como-funciona">Como funciona</a></li>
+      <li><a href="#planos">Planos</a></li>
+      <li><a href="#planos-tp">Planos no App</a></li>
+      <li><a href="#academias">Academias</a></li>
+      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="#faq">Dúvidas</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="https://www.instagram.com/marcelo_meiragym?igsh=MW9zZnd0amFodWh2aA==" target="_blank" rel="noopener" class="nav-ig">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Instagram
+      </a>
+      <a href="https://wa.me/5575991544760?text=Olá!+Vim+pelo+site+e+quero+saber+mais+sobre+o+TotalPass." target="_blank" rel="noopener" class="nav-wa">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Falar no WhatsApp
+      </a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu">
+  <a href="#como-funciona" class="mobile-link" onclick="closeMobile()">Como funciona</a>
+  <a href="#planos" class="mobile-link" onclick="closeMobile()">Planos e preços</a>
+  <a href="#planos-tp" class="mobile-link" onclick="closeMobile()">Planos no App TotalPass</a>
+  <a href="#academias" class="mobile-link" onclick="closeMobile()">Academias</a>
+  <a href="#depoimentos" class="mobile-link" onclick="closeMobile()">Depoimentos</a>
+  <a href="#faq" class="mobile-link" onclick="closeMobile()">Perguntas frequentes</a>
+  <div class="mobile-divider"></div>
+  <div class="mobile-ctas">
+    <a href="https://www.instagram.com/marcelo_meiragym?igsh=MW9zZnd0amFodWh2aA==" target="_blank" class="btn btn-outline btn-full" onclick="closeMobile()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      Ver no Instagram
+    </a>
+    <a href="https://wa.me/5575991544760?text=Olá!+Quero+garantir+minha+vaga+no+TotalPass." target="_blank" class="btn btn-green btn-full" onclick="closeMobile()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Falar no WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- ═══ TICKER ═══ -->
+<div class="ticker" style="margin-top:68px">
+  <div class="ticker-track">
+    <span class="ticker-item">+27.000 academias parceiras<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Ativação em até 30 minutos<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Sem fidelidade<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Smart Fit inclusa<span class="ticker-dot"></span></span>
+    <span class="ticker-item">+5.392 clientes ativos<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Musculação, Pilates, Natação, Lutas<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Pagamento via PIX<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Cancele quando quiser<span class="ticker-dot"></span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item">+27.000 academias parceiras<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Ativação em até 30 minutos<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Sem fidelidade<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Smart Fit inclusa<span class="ticker-dot"></span></span>
+    <span class="ticker-item">+5.392 clientes ativos<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Musculação, Pilates, Natação, Lutas<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Pagamento via PIX<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Cancele quando quiser<span class="ticker-dot"></span></span>
+  </div>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-scan"></div>
+  </div>
+  <div class="wrap" style="width:100%">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          +5.392 clientes ativos em todo o Brasil
+        </div>
+        <h1 class="display hero-headline">Treine em qualquer academia do Brasil.<br><strong>Por muito menos.</strong></h1>
+        <p class="hero-desc">Garanta sua vaga no TotalPass conosco e tenha acesso ao app para escolher o plano que quiser — musculação, pilates, natação, crossfit e muito mais. Sem fidelidade.</p>
+        <div class="hero-ctas">
+          <a href="#planos" class="btn btn-green btn-lg">Ver planos →</a>
+          <a href="https://wa.me/5575991544760?text=Olá!+Quero+saber+mais+sobre+o+TotalPass." target="_blank" rel="noopener" class="btn btn-outline btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Falar no WhatsApp
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-num">5.392<em>+</em></div>
+            <div class="hero-stat-label">Clientes ativos</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">30<em>min</em></div>
+            <div class="hero-stat-label">Tempo de ativação</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">27<em>k+</em></div>
+            <div class="hero-stat-label">Academias parceiras</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-float-badge">🔥 Mais popular: <em>Casal</em></div>
+        <div class="hero-card">
+          <div class="hero-card-shine"></div>
+          <div class="hero-card-accent"></div>
+          <div class="hc-tag">Plano Individual — Exemplo</div>
+          <div class="hc-price-line">
+            <span class="hc-price-old">R$199,90</span>
+            <span class="hc-price">R$99,90</span>
+          </div>
+          <div class="hc-price-detail">adesão única · pagamento único</div>
+          <div class="hc-maintenance">
+            <span>+</span> <strong>R$9,90/mês</strong> taxa de manutenção da vaga
+          </div>
+          <div class="hc-div"></div>
+          <div class="hc-items">
+            <div class="hc-item"><div class="hc-check">✓</div> Acesso ao app TotalPass no seu nome</div>
+            <div class="hc-item"><div class="hc-check">✓</div> Escolha seu plano de academia no app</div>
+            <div class="hc-item"><div class="hc-check">✓</div> +27.000 academias em todo o Brasil</div>
+            <div class="hc-item"><div class="hc-check">✓</div> Smart Fit, Bio Rítmo, Velocity e mais</div>
+            <div class="hc-item"><div class="hc-check">✓</div> Ativação em até 30 minutos</div>
+            <div class="hc-item"><div class="hc-check">✓</div> Sem fidelidade — cancele quando quiser</div>
+          </div>
+          <!-- TODO: inserir link Pushin Pay aqui -->
+          <a href="#planos" class="hc-cta">Garantir minha vaga →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BRANDS ═══ -->
+<div class="brands">
+  <div style="overflow:hidden">
+    <div class="brands-track">
+      <span class="brand-item">SMART FIT</span><span class="brand-sep"></span>
+      <span class="brand-item">BIO RÍTMO</span><span class="brand-sep"></span>
+      <span class="brand-item">VELOCITY</span><span class="brand-sep"></span>
+      <span class="brand-item">TONUS GYM</span><span class="brand-sep"></span>
+      <span class="brand-item">JAB HOUSE</span><span class="brand-sep"></span>
+      <span class="brand-item">RACE BOOTCAMP</span><span class="brand-sep"></span>
+      <span class="brand-item">VIDYA STUDIO</span><span class="brand-sep"></span>
+      <span class="brand-item">PSICOLOGIA VIVA</span><span class="brand-sep"></span>
+      <span class="brand-item">SMART FIT</span><span class="brand-sep"></span>
+      <span class="brand-item">BIO RÍTMO</span><span class="brand-sep"></span>
+      <span class="brand-item">VELOCITY</span><span class="brand-sep"></span>
+      <span class="brand-item">TONUS GYM</span><span class="brand-sep"></span>
+      <span class="brand-item">JAB HOUSE</span><span class="brand-sep"></span>
+      <span class="brand-item">RACE BOOTCAMP</span><span class="brand-sep"></span>
+      <span class="brand-item">VIDYA STUDIO</span><span class="brand-sep"></span>
+      <span class="brand-item">PSICOLOGIA VIVA</span><span class="brand-sep"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ COMO FUNCIONA ═══ -->
+<section class="section" id="como-funciona">
+  <div class="wrap">
+    <div class="label reveal">Como funciona</div>
+    <h2 class="title reveal" style="margin-top:10px;margin-bottom:12px">Em 3 passos simples</h2>
+    <p class="body-lg muted reveal" style="max-width:520px">Do pagamento ao primeiro treino em menos de 30 minutos. Sem burocracia.</p>
+    <div class="how-grid stagger" style="margin-top:48px">
+      <div class="how-step">
+        <div class="how-num">01</div>
+        <div class="how-icon">🎯</div>
+        <div class="how-title">Garanta sua vaga</div>
+        <p class="how-desc">Escolha o plano ideal (individual, casal, triplo ou família) e faça a adesão única via PIX. Você está comprando o acesso ao app TotalPass — exclusivo para convênios empresariais.</p>
+        <span class="how-tag">Pagamento único</span>
+      </div>
+      <div class="how-step">
+        <div class="how-num">02</div>
+        <div class="how-icon">⚡</div>
+        <div class="how-title">Receba seu acesso</div>
+        <p class="how-desc">Em até 30 minutos após a confirmação do pagamento, você recebe as instruções de ativação diretamente no WhatsApp. Seu acesso é real, no seu nome, no app oficial do TotalPass.</p>
+        <span class="how-tag">Até 30 minutos</span>
+      </div>
+      <div class="how-step">
+        <div class="how-num">03</div>
+        <div class="how-icon">🏋️</div>
+        <div class="how-title">Escolha seu plano e treine</div>
+        <p class="how-desc">Baixe o app TotalPass, acesse sua conta e escolha o plano de academia que quiser — desde o básico até o premium com Smart Fit. Você paga o plano direto no app com cartão de crédito.</p>
+        <span class="how-tag">Você escolhe o plano</span>
+      </div>
+    </div>
+    <div class="notice reveal">
+      <div class="notice-icon">💡</div>
+      <div>
+        <div class="notice-title">Entendendo o modelo</div>
+        <p class="notice-text">Nós vendemos o <strong>acesso ao app TotalPass</strong> — normalmente disponível apenas para funcionários de empresas conveniadas. Com a sua vaga ativa, você entra no app e assina o plano de academia que preferir, pagando diretamente pelo app. Sem assinar o plano dentro do app, não há acesso às academias. A vaga é o que permite você ter essa liberdade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PLANOS (NOSSAS VAGAS) ═══ -->
+<section class="section plans-wrap" id="planos">
+  <div class="wrap">
+    <div class="label reveal">Planos de acesso</div>
+    <h2 class="title reveal" style="margin-top:10px;margin-bottom:12px">Garanta sua vaga</h2>
+    <p class="body-lg muted reveal" style="max-width:560px">Adesão única com 50% de desconto por tempo limitado. Depois, apenas a taxa de manutenção mensal de R$9,90 por pessoa para manter sua vaga ativa.</p>
+
+    <div class="plans-grid stagger" style="margin-top:56px">
+
+      <!-- Individual -->
+      <div class="plan">
+        <div class="plan-name">Individual</div>
+        <div class="plan-people">1 pessoa</div>
+        <div class="plan-from">De R$199,90</div>
+        <div class="plan-price">R$99,90 <span>adesão</span></div>
+        <div class="plan-maint">+ <strong>R$9,90/mês</strong> manutenção</div>
+        <div class="plan-economy">💰 Economize R$100 na adesão</div>
+        <div class="plan-div"></div>
+        <ul class="plan-feats">
+          <li class="plan-feat">Vaga no TotalPass para 1 pessoa</li>
+          <li class="plan-feat">Acesso ao app no seu nome</li>
+          <li class="plan-feat">Escolha seu plano no app</li>
+          <li class="plan-feat">+27.000 academias disponíveis</li>
+          <li class="plan-feat">Ativação em até 30 minutos</li>
+          <li class="plan-feat">Sem fidelidade</li>
+        </ul>
+        <!-- TODO: inserir link Pushin Pay aqui -->
+        <button class="plan-btn plan-btn-outline" onclick="window.open('#','_blank')">Garantir agora →</button>
+      </div>
+
+      <!-- Casal POPULAR -->
+      <div class="plan popular">
+        <div class="plan-badge">🔥 Mais popular</div>
+        <div class="plan-name">Casal</div>
+        <div class="plan-people">2 pessoas</div>
+        <div class="plan-from">De R$399,80</div>
+        <div class="plan-price">R$189,90 <span>adesão</span></div>
+        <div class="plan-maint">+ <strong>R$18,90/mês</strong> manutenção</div>
+        <div class="plan-economy">💰 Economize R$210 na adesão</div>
+        <div class="plan-div"></div>
+        <ul class="plan-feats">
+          <li class="plan-feat">Vagas no TotalPass para 2 pessoas</li>
+          <li class="plan-feat">Cada um tem seu acesso individual</li>
+          <li class="plan-feat">Cada um escolhe seu plano no app</li>
+          <li class="plan-feat">+27.000 academias disponíveis</li>
+          <li class="plan-feat">Ativação em até 30 minutos</li>
+          <li class="plan-feat">Sem fidelidade</li>
+        </ul>
+        <!-- TODO: inserir link Pushin Pay aqui -->
+        <button class="plan-btn plan-btn-solid" onclick="window.open('#','_blank')">Garantir agora →</button>
+      </div>
+
+      <!-- Triplo -->
+      <div class="plan">
+        <div class="plan-name">Triplo</div>
+        <div class="plan-people">3 pessoas</div>
+        <div class="plan-from">De R$599,70</div>
+        <div class="plan-price">R$269,90 <span>adesão</span></div>
+        <div class="plan-maint">+ <strong>R$26,90/mês</strong> manutenção</div>
+        <div class="plan-economy">💰 Economize R$330 na adesão</div>
+        <div class="plan-div"></div>
+        <ul class="plan-feats">
+          <li class="plan-feat">Vagas no TotalPass para 3 pessoas</li>
+          <li class="plan-feat">Cada um tem seu acesso individual</li>
+          <li class="plan-feat">Cada um escolhe seu plano no app</li>
+          <li class="plan-feat">+27.000 academias disponíveis</li>
+          <li class="plan-feat">Ativação em até 30 minutos</li>
+          <li class="plan-feat">Sem fidelidade</li>
+        </ul>
+        <!-- TODO: inserir link Pushin Pay aqui -->
+        <button class="plan-btn plan-btn-outline" onclick="window.open('#','_blank')">Garantir agora →</button>
+      </div>
+
+      <!-- Família -->
+      <div class="plan">
+        <div class="plan-name">Família</div>
+        <div class="plan-people">até 5 pessoas</div>
+        <div class="plan-from">De R$999,50</div>
+        <div class="plan-price">R$379,90 <span>adesão</span></div>
+        <div class="plan-maint">+ <strong>R$37,90/mês</strong> manutenção</div>
+        <div class="plan-economy">💰 Economize R$620 na adesão</div>
+        <div class="plan-div"></div>
+        <ul class="plan-feats">
+          <li class="plan-feat">Vagas para até 5 pessoas</li>
+          <li class="plan-feat">Cada um tem seu acesso individual</li>
+          <li class="plan-feat">Cada um escolhe seu plano no app</li>
+          <li class="plan-feat">+27.000 academias disponíveis</li>
+          <li class="plan-feat">Ativação em até 30 minutos</li>
+          <li class="plan-feat">Sem fidelidade</li>
+        </ul>
+        <!-- TODO: inserir link Pushin Pay aqui -->
+        <button class="plan-btn plan-btn-outline" onclick="window.open('#','_blank')">Garantir agora →</button>
+      </div>
+
+    </div>
+
+    <div class="plans-note reveal">
+      <span class="plans-note-icon">ℹ️</span>
+      <div>A adesão garante sua vaga no TotalPass. A taxa de manutenção de R$9,90/mês por pessoa é paga mensalmente para manter a vaga ativa. O plano de academia (como Smart Fit, musculação, pilates etc.) é escolhido e pago separadamente dentro do app TotalPass, com cartão de crédito, conforme sua preferência. Cada plano no app tem preços e academias diferentes — você escolhe o que melhor se encaixa no seu bolso e estilo de treino.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PLANOS DO APP ═══ -->
+<section class="section tp-plans-section" id="planos-tp">
+  <div class="wrap">
+    <div class="label reveal">Dentro do app TotalPass</div>
+    <h2 class="title reveal" style="margin-top:10px;margin-bottom:12px">Escolha seu plano de academia</h2>
+    <p class="body-lg muted reveal" style="max-width:600px">Com sua vaga ativa, você entra no app e assina o plano que preferir. Cada plano dá acesso a um número diferente de academias e benefícios. Veja alguns exemplos:</p>
+
+    <div class="tp-grid stagger" style="margin-top:56px">
+      <div class="tp-card">
+        <div class="tp-card-head">
+          <div class="tp-plan-name">TP GO</div>
+          <div class="tp-plan-tag">Entrada</div>
+        </div>
+        <div class="tp-academies">+2.000</div>
+        <div class="tp-academies-label">academias e parceiros</div>
+        <div class="tp-div"></div>
+        <div class="tp-feats">
+          <div class="tp-feat">Academias locais por todo o Brasil</div>
+          <div class="tp-feat">Treinos online no app</div>
+          <div class="tp-feat">Ideal para quem treina perto de casa</div>
+          <div class="tp-feat">Menor custo mensal</div>
+        </div>
+      </div>
+      <div class="tp-card" style="border-color:rgba(0,201,122,.3)">
+        <div class="tp-card-head">
+          <div class="tp-plan-name">TP 1+</div>
+          <div class="tp-plan-tag" style="background:rgba(0,201,122,.2)">Popular</div>
+        </div>
+        <div class="tp-academies">+6.000</div>
+        <div class="tp-academies-label">academias e parceiros</div>
+        <div class="tp-div"></div>
+        <div class="tp-feats">
+          <div class="tp-feat">Inclui unidades da Smart Fit</div>
+          <div class="tp-feat">Academias em várias cidades</div>
+          <div class="tp-feat">Ótimo para quem viaja</div>
+          <div class="tp-feat">Treinos online completos</div>
+        </div>
+      </div>
+      <div class="tp-card">
+        <div class="tp-card-head">
+          <div class="tp-plan-name">TP 2 ao TP7</div>
+          <div class="tp-plan-tag">Premium</div>
+        </div>
+        <div class="tp-academies">+13k a 27k</div>
+        <div class="tp-academies-label">academias e parceiros</div>
+        <div class="tp-div"></div>
+        <div class="tp-feats">
+          <div class="tp-feat">Toda a rede Smart Fit inclusa</div>
+          <div class="tp-feat">Studios premium e especializados</div>
+          <div class="tp-feat">Sessões de terapia online</div>
+          <div class="tp-feat">Beach tennis, eletroestimulação e mais</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="tp-note reveal">Os planos e valores dentro do app variam. Consulte as opções disponíveis após ativar sua vaga ou <a href="https://totalpass.com/br/?utm_source=google&utm_medium=cpc&utm_campaign=br_mid_google_cpc_totalpass_conversao-desbloqueie_aberto_clique_institucional_rec_search_x_x_x&utm_term=tag-googleads_registro-concluido_keywords_br&utm_content=institucional_na_na_texto" target="_blank" rel="noopener">veja mais detalhes no site oficial do TotalPass →</a></p>
+  </div>
+</section>
+
+<!-- ═══ SIMULADOR ═══ -->
+<section class="section sim-section">
+  <div class="wrap">
+    <div class="label reveal">Simulador de economia</div>
+    <h2 class="title reveal" style="margin-top:10px;margin-bottom:12px">Quanto você está perdendo?</h2>
+    <p class="body-lg muted reveal" style="max-width:520px">Digite o valor da sua academia atual e veja quanto vai economizar em 12 meses com o TotalPass.</p>
+    <div class="sim-card reveal">
+      <div class="sim-label">Quanto você paga hoje na academia por mês?</div>
+      <div class="sim-input-row">
+        <span class="sim-prefix">R$</span>
+        <input type="number" id="gymPrice" class="sim-input" value="150" min="0" max="9999">
+        <span class="sim-unit">/mês</span>
+      </div>
+      <div class="sim-result-label">Você economizaria em 12 meses</div>
+      <div class="sim-result-num" id="simNum">R$1.512</div>
+      <div class="sim-breakdown" id="simBreakdown">Academia atual: R$150 × 12 = R$1.800 · TotalPass: R$99,90 adesão + R$118,80 manutenção = R$218,70</div>
+      <div class="sim-cta-row">
+        <a href="#planos" class="btn btn-green btn-lg">Garantir agora e começar a economizar →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ACADEMIAS ═══ -->
+<section class="section act-section" id="academias">
+  <div class="wrap">
+    <div class="label reveal">Rede de parceiros</div>
+    <h2 class="title reveal" style="margin-top:10px;margin-bottom:12px">+27.000 academias em todo o Brasil</h2>
+    <p class="body-lg muted reveal" style="max-width:560px">Treine onde quiser, quando quiser. Mude de academia sem burocracia. Viaje e continue treinando.</p>
+  </div>
+  <div class="act-carousel-wrap">
+    <div class="act-track" id="actTrack">
+      <div class="act-card"><div class="act-icon">🏋️</div><div class="act-name">Musculação</div></div>
+      <div class="act-card"><div class="act-icon">🤸</div><div class="act-name">Crossfit</div></div>
+      <div class="act-card"><div class="act-icon">🏊</div><div class="act-name">Natação</div></div>
+      <div class="act-card"><div class="act-icon">🥊</div><div class="act-name">Lutas</div></div>
+      <div class="act-card"><div class="act-icon">🧘</div><div class="act-name">Pilates</div></div>
+      <div class="act-card"><div class="act-icon">⚡</div><div class="act-name">Funcional</div></div>
+      <div class="act-card"><div class="act-icon">🏐</div><div class="act-name">Beach Tennis</div></div>
+      <div class="act-card"><div class="act-icon">🩰</div><div class="act-name">Dança</div></div>
+      <div class="act-card"><div class="act-icon">🧠</div><div class="act-name">Terapia Online</div></div>
+      <div class="act-card"><div class="act-icon">🥗</div><div class="act-name">Nutrição</div></div>
+      <div class="act-card"><div class="act-icon">🏄</div><div class="act-name">Surf</div></div>
+      <div class="act-card"><div class="act-icon">🎯</div><div class="act-name">Funcional</div></div>
+      <!-- duplicate -->
+      <div class="act-card"><div class="act-icon">🏋️</div><div class="act-name">Musculação</div></div>
+      <div class="act-card"><div class="act-icon">🤸</div><div class="act-name">Crossfit</div></div>
+      <div class="act-card"><div class="act-icon">🏊</div><div class="act-name">Natação</div></div>
+      <div class="act-card"><div class="act-icon">🥊</div><div class="act-name">Lutas</div></div>
+      <div class="act-card"><div class="act-icon">🧘</div><div class="act-name">Pilates</div></div>
+      <div class="act-card"><div class="act-icon">⚡</div><div class="act-name">Funcional</div></div>
+      <div class="act-card"><div class="act-icon">🏐</div><div class="act-name">Beach Tennis</div></div>
+      <div class="act-card"><div class="act-icon">🩰</div><div class="act-name">Dança</div></div>
+      <div class="act-card"><div class="act-icon">🧠</div><div class="act-name">Terapia Online</div></div>
+      <div class="act-card"><div class="act-icon">🥗</div><div class="act-name">Nutrição</div></div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:40px">
+    <div class="act-search-box reveal">
+      <div class="act-search-title">Veja as academias na sua cidade</div>
+      <div class="act-search-desc">Mais de 27.000 espaços fitness espalhados por todo o Brasil. Consulte os disponíveis antes de fechar.</div>
+      <a href="https://totalpass.com/br/?utm_source=google&utm_medium=cpc&utm_campaign=br_mid_google_cpc_totalpass_conversao-desbloqueie_aberto_clique_institucional_rec_search_x_x_x&utm_term=tag-googleads_registro-concluido_keywords_br&utm_content=institucional_na_na_texto" target="_blank" rel="noopener" class="btn btn-green">Ver academias próximas →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DEPOIMENTOS ═══ -->
+<section class="section test-section" id="depoimentos">
+  <div class="wrap">
+    <div class="label reveal">Prova social</div>
+    <h2 class="title reveal" style="margin-top:10px;margin-bottom:12px">Quem já treina com a gente</h2>
+    <p class="body-lg muted reveal" style="max-width:520px">+5.392 pessoas já garantiram sua vaga. Veja o que elas dizem.</p>
+
+    <div class="test-carousel reveal" id="testCarousel">
+      <div class="test-track" id="testTrack">
+        <div class="test-card">
+          <div class="test-stars">★★★★★</div>
+          <p class="test-text">"Eu pagava R$180 por mês em uma academia aqui em São Paulo. Hoje pago muito menos e ainda consigo treinar quando estou viajando a trabalho. Melhor decisão que tomei."</p>
+          <div class="test-author"><div class="test-av">RS</div><div><div class="test-name">Rodrigo S.</div><div class="test-city">São Paulo, SP</div></div></div>
+        </div>
+        <div class="test-card">
+          <div class="test-stars">★★★★★</div>
+          <p class="test-text">"Minha academia estava vencendo e fui atrás de opções. Encontrei o Marcelo no Instagram, tirei minhas dúvidas e em menos de 30 minutos já estava com o acesso ativo."</p>
+          <div class="test-author"><div class="test-av">AC</div><div><div class="test-name">Ana C.</div><div class="test-city">Belo Horizonte, MG</div></div></div>
+        </div>
+        <div class="test-card">
+          <div class="test-stars">★★★★★</div>
+          <p class="test-text">"Fiz o plano casal com minha namorada. A ativação foi rápida e agora a gente treina em academias diferentes conforme a agenda. Muito mais prático do que imagina."</p>
+          <div class="test-author"><div class="test-av">FM</div><div><div class="test-name">Felipe M.</div><div class="test-city">Curitiba, PR</div></div></div>
+        </div>
+        <div class="test-card">
+          <div class="test-stars">★★★★★</div>
+          <p class="test-text">"Moro em Recife mas trabalho em SP algumas semanas por mês. Com o TotalPass, treino nos dois lugares sem pagar duas academias. Isso vale muito."</p>
+          <div class="test-author"><div class="test-av">TL</div><div><div class="test-name">Thiago L.</div><div class="test-city">Recife, PE</div></div></div>
+        </div>
+        <div class="test-card">
+          <div class="test-stars">★★★★★</div>
+          <p class="test-text">"Estava desanimada com a fidelidade de 12 meses na minha academia. Com o TotalPass não tem isso — experimento modalidades diferentes, mudo quando quero."</p>
+          <div class="test-author"><div class="test-av">MP</div><div><div class="test-name">Marina P.</div><div class="test-city">Porto Alegre, RS</div></div></div>
+        </div>
+        <div class="test-card">
+          <div class="test-stars">★★★★★</div>
+          <p class="test-text">"Fiz o plano família pra mim, minha esposa e meus dois filhos. Cada um treina a modalidade que quer — musculação, pilates e natação — tudo pelo mesmo app."</p>
+          <div class="test-author"><div class="test-av">CR</div><div><div class="test-name">Carlos R.</div><div class="test-city">Goiânia, GO</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="test-nav">
+      <button class="test-btn" id="testPrev">←</button>
+      <button class="test-dot active" onclick="goSlide(0)"></button>
+      <button class="test-dot" onclick="goSlide(1)"></button>
+      <button class="test-dot" onclick="goSlide(2)"></button>
+      <button class="test-dot" onclick="goSlide(3)"></button>
+      <button class="test-btn" id="testNext">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="section faq-section" id="faq">
+  <div class="wrap">
+    <div class="faq-wrap">
+      <div class="faq-left reveal-left">
+        <div class="label">Dúvidas frequentes</div>
+        <h2 class="faq-left-title" style="margin-top:10px">Respostas diretas para você decidir.</h2>
+        <p class="faq-left-desc">Se tiver mais alguma dúvida, fale direto com a gente pelo WhatsApp. Respondemos em minutos.</p>
+        <a href="https://wa.me/5575991544760?text=Tenho+uma+dúvida+sobre+o+TotalPass." target="_blank" rel="noopener" class="btn btn-green">Tirar dúvida no WhatsApp →</a>
+      </div>
+      <div class="faq-list reveal-right">
+        <div class="faq-item open">
+          <div class="faq-q" onclick="toggleFaq(this)">O que exatamente estou comprando aqui?<span class="faq-icon">+</span></div>
+          <div class="faq-a"><div class="faq-a-inner">Você está comprando a <strong>vaga de acesso ao TotalPass</strong>. O TotalPass é um benefício corporativo — só quem tem vínculo com uma empresa conveniada pode usar. Com a gente, você garante essa vaga sem precisar de empresa. Depois de ativo, você entra no app e escolhe o plano de academia que quiser, pagando diretamente pelo app.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Se eu não assinar o plano no app, consigo treinar?<span class="faq-icon">+</span></div>
+          <div class="faq-a"><div class="faq-a-inner">Não. A vaga garante o <strong>acesso ao app TotalPass</strong>, mas para frequentar academias físicas, você precisa assinar um dos planos disponíveis dentro do app. O plano é pago diretamente ao TotalPass com cartão de crédito. Os planos variam de básico (menos academias, menor custo) a premium (inclui Smart Fit, studios, terapia online e muito mais).</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Quanto custa o plano dentro do app TotalPass?<span class="faq-icon">+</span></div>
+          <div class="faq-a"><div class="faq-a-inner">Os planos dentro do app TotalPass variam conforme a quantidade de academias e benefícios. Planos básicos partem de valores mais acessíveis, e os planos premium (com Smart Fit e studios exclusivos) chegam a valores mais altos. Você escolhe e paga conforme seu orçamento e necessidade. Os valores exatos ficam visíveis depois que sua conta estiver ativa.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Quanto tempo leva para ativar meu acesso?<span class="faq-icon">+</span></div>
+          <div class="faq-a"><div class="faq-a-inner">Após a confirmação do pagamento, você recebe as instruções de ativação em até 30 minutos pelo WhatsApp. Em muitos casos, o processo é mais rápido. Funcionamos em horário comercial — pedidos realizados fora do horário são ativados no início do próximo dia útil.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">O TotalPass funciona na minha cidade?<span class="faq-icon">+</span></div>
+          <div class="faq-a"><div class="faq-a-inner">O TotalPass tem +27.000 academias parceiras espalhadas por todo o Brasil, incluindo cidades de médio e pequeno porte. Você pode consultar as academias disponíveis no site oficial antes de fechar. Recomendamos fazer essa verificação antes da compra.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Posso cancelar quando quiser?<span class="faq-icon">+</span></div>
+          <div class="faq-a"><div class="faq-a-inner">Sim. Não há fidelidade nem multa por cancelamento. A taxa de manutenção de R$9,90/mês por pessoa pode ser cancelada a qualquer momento. A adesão única é cobrada apenas uma vez e não é reembolsável.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Posso usar em mais de uma academia?<span class="faq-icon">+</span></div>
+          <div class="faq-a"><div class="faq-a-inner">Sim! Dependendo do plano que você assinar no app TotalPass, você pode frequentar múltiplas academias parceiras — perfeito para quem viaja ou quer experimentar diferentes modalidades em locais diferentes.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">É seguro? Como funciona na prática?<span class="faq-icon">+</span></div>
+          <div class="faq-a"><div class="faq-a-inner">Sim. Temos mais de 5.392 clientes ativos e atendemos com suporte humanizado pelo WhatsApp. Seu acesso é criado no app oficial do TotalPass, no seu nome, com e-mail e CPF reais. Você terá uma conta legítima no app, igual a qualquer funcionário de empresa conveniada.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA FINAL ═══ -->
+<section class="cta-final">
+  <div class="wrap cta-final-inner">
+    <h2>Comece a treinar hoje.<br>Sem desculpas.</h2>
+    <p>Sua academia está esperando. Ative sua vaga em até 30 minutos e treine em qualquer lugar do Brasil.</p>
+    <div class="cta-final-btns">
+      <a href="https://wa.me/5575991544760?text=Quero+garantir+minha+vaga+no+TotalPass!" target="_blank" rel="noopener" class="btn btn-dark btn-lg">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Falar no WhatsApp
+      </a>
+      <a href="#planos" class="btn btn-ghost-dark btn-lg">Ver todos os planos</a>
+    </div>
+    <div class="cta-stats">
+      <div><div class="cta-stat-num">+5.392</div><div class="cta-stat-label">Clientes ativos</div></div>
+      <div><div class="cta-stat-num">30 min</div><div class="cta-stat-label">Ativação média</div></div>
+      <div><div class="cta-stat-num">27.000+</div><div class="cta-stat-label">Academias parceiras</div></div>
+      <div><div class="cta-stat-num">0</div><div class="cta-stat-label">Meses de fidelidade</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Marcelo Meira <span>TotalPass</span></div>
+        <p class="footer-brand-desc">Somos revendedores de acesso ao TotalPass para pessoas físicas. Você garante sua vaga conosco e escolhe o plano de academia que preferir dentro do app oficial.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/marcelo_meiragym?igsh=MW9zZnd0amFodWh2aA==" target="_blank" rel="noopener" class="footer-soc-btn">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            Instagram
+          </a>
+          <a href="https://wa.me/5575991544760" target="_blank" rel="noopener" class="footer-soc-btn">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Navegação</div>
+        <ul class="footer-links-list">
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#planos">Planos de acesso</a></li>
+          <li><a href="#planos-tp">Planos no app TotalPass</a></li>
+          <li><a href="#academias">Academias parceiras</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#faq">Perguntas frequentes</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contato</div>
+        <ul class="footer-links-list">
+          <li><a href="https://wa.me/5575991544760" target="_blank">WhatsApp: (75) 99154-4760</a></li>
+          <li><a href="https://www.instagram.com/marcelo_meiragym?igsh=MW9zZnd0amFodWh2aA==" target="_blank">@marcelo_meiragym</a></li>
+          <li><a href="https://totalpass.com/br/?utm_source=google&utm_medium=cpc&utm_campaign=br_mid_google_cpc_totalpass_conversao-desbloqueie_aberto_clique_institucional_rec_search_x_x_x&utm_term=tag-googleads_registro-concluido_keywords_br&utm_content=institucional_na_na_texto" target="_blank">Site oficial TotalPass</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Marcelo Meira — TotalPass. Todos os direitos reservados.</div>
+      <div class="footer-disclaimer">Somos revendedores independentes de acesso ao TotalPass. Não somos a empresa TotalPass LTDA. O TotalPass é uma marca registrada de TOTALPASS PARTICIPAÇÕES LTDA.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ FLOATING BUTTONS ═══ -->
+<div class="floats">
+  <a href="https://www.instagram.com/marcelo_meiragym?igsh=MW9zZnd0amFodWh2aA==" target="_blank" rel="noopener" class="float-ig" title="Instagram">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+  </a>
+  <a href="https://wa.me/5575991544760?text=Olá!+Vim+pelo+site+e+quero+saber+mais+sobre+o+TotalPass." target="_blank" rel="noopener" class="float-wa" title="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<!-- Back to top -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Voltar ao topo">↑</button>
+
+<script>
+/* ── NAVBAR SCROLL ── */
+const nav=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>40);
+  document.getElementById('back-top').classList.toggle('show',window.scrollY>400);
+},{passive:true});
+
+/* ── HAMBURGER ── */
+const ham=document.getElementById('hamburger');
+const mob=document.getElementById('mobile-menu');
+ham.addEventListener('click',()=>{
+  ham.classList.toggle('open');
+  mob.classList.toggle('open');
+  document.body.style.overflow=mob.classList.contains('open')?'hidden':'';
+});
+function closeMobile(){
+  ham.classList.remove('open');
+  mob.classList.remove('open');
+  document.body.style.overflow='';
+}
+
+/* ── SMOOTH SCROLL ── */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();closeMobile();setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),mob.classList.contains('open')?300:0)}
+  });
+});
+
+/* ── SCROLL REVEAL ── */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.stagger').forEach(el=>observer.observe(el));
+
+/* ── SIMULATOR ── */
+function calcSavings(){
+  const p=parseFloat(document.getElementById('gymPrice').value)||150;
+  const tp=99.90+(9.90*12);
+  const ac=p*12;
+  const s=ac-tp;
+  const el=document.getElementById('simNum');
+  const desc=document.getElementById('simBreakdown');
+  el.classList.remove('highlight');
+  void el.offsetWidth;
+  el.classList.add('highlight');
+  if(s<=0){
+    el.textContent='R$0';
+    desc.textContent='Você já paga um valor competitivo! Mas com o TotalPass, você ganha flexibilidade de treinar em qualquer lugar.';
+  } else {
+    el.textContent='R$'+Math.round(s).toLocaleString('pt-BR');
+    desc.textContent='Academia atual: R$'+p.toFixed(0)+' × 12 = R$'+Math.round(ac).toLocaleString('pt-BR')+' · TotalPass: R$99,90 adesão + R$'+Math.round(9.9*12).toFixed(2)+' manutenção = R$'+tp.toFixed(2);
+  }
+}
+document.getElementById('gymPrice').addEventListener('input',calcSavings);
+calcSavings();
+
+/* ── TESTIMONIALS CAROUSEL ── */
+let slide=0;
+const totalSlides=6;
+const visibleSlides=()=>window.innerWidth<768?1:window.innerWidth<1024?2:3;
+function updateCarousel(){
+  const track=document.getElementById('testTrack');
+  const cards=track.querySelectorAll('.test-card');
+  const vis=visibleSlides();
+  const maxSlide=totalSlides-vis;
+  slide=Math.max(0,Math.min(slide,maxSlide));
+  const w=100/vis;
+  cards.forEach(c=>{c.style.width='calc('+w+'% - 14px)'});
+  track.style.transform='translateX(calc(-'+slide+'*('+w+'% + 20px)))';
+  document.querySelectorAll('.test-dot').forEach((d,i)=>d.classList.toggle('active',i===slide));
+}
+function goSlide(n){slide=n;updateCarousel()}
+document.getElementById('testPrev').addEventListener('click',()=>{slide=Math.max(0,slide-1);updateCarousel()});
+document.getElementById('testNext').addEventListener('click',()=>{slide=Math.min(totalSlides-visibleSlides(),slide+1);updateCarousel()});
+window.addEventListener('resize',updateCarousel,{passive:true});
+updateCarousel();
+
+/* Auto-advance testimonials */
+setInterval(()=>{
+  const vis=visibleSlides();
+  slide=(slide+1)%(totalSlides-vis+1);
+  updateCarousel();
+},5000);
+
+/* ── FAQ ── */
+function toggleFaq(el){
+  const item=el.parentElement;
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!isOpen)item.classList.add('open');
+}
+</script>
+</body>
+</html>
